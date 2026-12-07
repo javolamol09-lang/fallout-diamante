@@ -2,7 +2,7 @@
 en 2 pestañas) + localStorage */
 
 // Dejo de momento la anon key aqui y la url
-const SUPABASE_URL = 'https://ysefdpxxekgitntvzcnw.supabase.co/';
+const SUPABASE_URL = 'https://ysefdpxxekgitntvzcnw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_GUufL2YMWmF9NuM8jFcT8A_vNC-7sdl';
 
 // window para no estar usando export e import

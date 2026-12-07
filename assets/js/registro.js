@@ -108,7 +108,7 @@ const renderizarGridInicial = () => {
         <p>FUERZA: ${p.fuerza} | RAD ATK: ${p.ataque_radiacion}</p>
         <p>VATS C/T/B/P: ${p.precision_cabeza}/${p.precision_cuerpo}/${p.precision_brazos}/${p.precision_piernas}%</p>
       </div>
-    ;`
+    `;
 
     tarjeta.onclick = function () {
       //FeedbackRobCo.sonidoClick();

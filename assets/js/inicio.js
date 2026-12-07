@@ -42,13 +42,18 @@ async function ejecutarLogin() {
             const usuarioEncontrado = filasUsuario[0]
             SesionRobCo.guardarUsuario(usuarioEncontrado)
 
-            // miramos cuantos personajes tiene en la tabla mis_personajes
             const consultaPersonajes = await supabase.from('mis_personajes')
                 .select('personaje_id')
                 .eq('usuario_id', usuarioEncontrado.id)
 
-            const misFilas = consultaPersonajes.data
-            if (!misFilas || misFilas.length < 3) {
+            if (consultaPersonajes.error) {
+                estadoAuth.textContent = 'ERROR DE CONEXIÓN AL VERIFICAR TU EQUIPO. INTÉNTALO DE NUEVO.'
+                FeedbackRobCo.sonidoFallo()
+                return
+            }
+
+            const misFilas = consultaPersonajes.data || []
+            if (misFilas.length < 3) {
                 window.location.href = "registro.html"
             } else {
                 FeedbackRobCo.sonidoVictoria()

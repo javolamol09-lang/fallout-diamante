@@ -1,9 +1,11 @@
 /* cuartel: personajes desbloqueados, seleccion de 3 y tabla de salas en tiempo real */
 
-let usuario = SesionRobCo.obtenerUsuario()
+let usuario = SesionRobCo.obtenerUsuario();
 if (!usuario) {
-  FeedbackRobCo.cambiarVentana('index.html');
+
+  FeedbackRobCo.cambiarVentana('inicio.html');
 }
+
 
 let misPersonajesCatalogo = [];
 let seleccionadosIds = []
@@ -22,16 +24,26 @@ const vistaIndex = document.getElementById('vista-index');
 const vistaEspera = document.getElementById('vista-espera')
 
 async function iniciarCuartel() {
+  if (!usuario) return; //ANTES ME DABA UN BUCLE INFINITO EN GITHUB
+
+
   txtUsername.textContent = usuario.username;
 
+
+
   const consultaDesbloqueados = await supabase
-.from('mis_personajes')
+    .from('mis_personajes')
     .select('personaje_id')
-    .eq('usuario_id', usuario.id)
+    .eq('usuario_id', usuario.id);
 
   if (consultaDesbloqueados.error) {
     estadoConexion.textContent = 'ERROR CARGANDO MIS PERSONAJES: ' + consultaDesbloqueados.error.message;
   } else {
+    const desbloqueados = consultaDesbloqueados.data;
+
+    if (!desbloqueados || desbloqueados.length < 3) {
+      FeedbackRobCo.cambiarVentana('inicio.html');
+    } else {
     const desbloqueados = consultaDesbloqueados.data;
 
     if (!desbloqueados || desbloqueados.length < 3) {
@@ -388,6 +400,7 @@ document.getElementById('btn-logout').onclick = function () {
   SesionRobCo.cerrarSesion();
 };
 
+}
 
 
 iniciarCuartel();
