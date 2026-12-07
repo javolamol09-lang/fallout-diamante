@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout Diamante - Registro de Operador</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="scanline"></div>
+
+  <div class="wrapper">
+    <div class="content clearfix">
+
+      <header class="site clearfix">
+        <div class="col two">
+          <h4>ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM <b>FALLOUT DIAMANTE</b></h4>
+          <p>----------------------------------------</p>
+          <p>ALTA DE NUEVO OPERADOR Y ASIGNACIÓN DE DOTACIÓN INICIAL</p>
+          <p id="estado-registro">ESPERANDO DATOS DE REGISTRO...<span>_</span></p>
+        </div>
+      </header>
+
+      <!-- PASO 1: FORMULARIO DE ALTA DE CUENTA -->
+      <section id="vista-formulario-registro" class="login-hero-container">
+        <div class="terminal-box login-hero-box clearfix">
+          <h2>REGISTRO DE NUEVO OPERADOR</h2>
+          <p>----------------------------------------</p>
+          <br>
+
+          <div class="login-field-row clearfix">
+            <label for="reg-username">USUARIO:</label>
+            <input type="text" id="reg-username" placeholder="ELIGE TU ALIAS..." maxlength="20" autofocus>
+          </div>
+
+          <div class="login-field-row clearfix">
+            <label for="reg-email">CORREO:</label>
+            <input type="email" id="reg-email" placeholder="operador@vault-tec.com">
+          </div>
+
+          <div class="login-field-row clearfix">
+            <label for="reg-pass">CONTRASEÑA:</label>
+            <input type="password" id="reg-pass" placeholder="********">
+          </div>
+
+          <div class="clear"></div>
+          <br>
+          <a id="btn-registro" class="button btn-login-big">CREAR CUENTA Y ELEGIR PERSONAJES</a>
+
+          <div class="clear"></div>
+          <br>
+          <p>----------------------------------------</p>
+          <br>
+          <p>¿YA TIENES CUENTA? <a href="inicio.html">INICIAR SESIÓN</a></p>
+        </div>
+      </section>
+
+      <!-- PASO 2: SELECCIÓN INICIAL DE 3 PERSONAJES -->
+      <section id="vista-reclutamiento-inicial" class="hidden">
+        <div class="terminal-box">
+          <h4>DOTACIÓN INICIAL VAULT-TEC — ELIGE TUS 3 PRIMEROS COMBATIENTES (<b id="contador-inicial">0/3</b>)</h4>
+          <p>SOLO PODRÁS USAR ESTOS 3 PERSONAJES AL PRINCIPIO. CADA VICTORIA DESBLOQUEARÁ 1 NUEVO.</p>
+          <div id="grid-inicial" class="roster-grid"></div>
+          <a id="btn-confirmar-iniciales" class="button">CONFIRMAR DOTACIÓN E IR AL CUARTEL</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabaseClient.js"></script>
+  <script src="./assets/js/feedback.js"></script>
+  <script src="./assets/js/registro.js"></script>
+</body>
+</html>

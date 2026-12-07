@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout Diamante - Combate V.A.T.S.</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="scanline"></div>
+
+  <div class="wrapper">
+    <div class="content combat-mode clearfix">
+
+      <!-- COMBATE 3V3 EN PANTALLA ÚNICA (100VH SIN SCROLL) -->
+      <section id="vista-combate" class="combat-viewport">
+
+        <!-- FILA 1: Barra Superior Compacta -->
+        <div class="combat-top-bar">
+          <div>FALLOUT DIAMANTE // SALA: <b id="combate-sala">---</b> (<span id="combate-desc" style="animation:none;">---</span>)</div>
+          <div>RONDA: <b id="combate-ronda">1</b></div>
+          <div>ESTADO: <b id="combate-turno">---</b></div>
+        </div>
+
+        <!-- FILA 2A: Selector de despliegue (cuando debes elegir combatiente) -->
+        <div id="panel-despliegue" class="deploy-overlay hidden">
+          <h4>DESPLIEGUE TÁCTICO — SELECCIONA EL COMBATIENTE QUE ENTRA A LA ARENA:</h4>
+          <div id="lista-equipo-disponible" class="roster-grid"></div>
+        </div>
+
+        <!-- FILA 2B: Arena Diagonal Estilo Pokémon (2x2) -->
+        <div id="escenario-batalla" class="arena-pokemon-grid">
+          <!-- Arriba Izquierda: HUD del Rival -->
+          <div id="rival-hud-box" class="hud-box rival-hud">
+            <div class="hud-header">
+              <h4>RIVAL: <b id="rival-nombre">---</b></h4>
+              <span id="rival-equipo-icons" class="team-icons">[■ ■ ■]</span>
+            </div>
+            <div id="rival-blind-msg" class="blind-sensor-error hidden">
+              [ERROR DE SENSOR ÓPTICO — VISIÓN BLOQUEADA POR CRÍTICO EN CABEZA]
+            </div>
+            <div id="rival-hud-datos">
+              <p>HP: <b id="rival-hp-txt">0/0</b> | RADS: <b id="rival-rads-txt">0</b>%</p>
+              <div class="stat-bar-wrap">
+                <div id="rival-rad-bar" class="rad-fill" style="width: 0%;"></div>
+                <div id="rival-hp-bar" class="hp-fill" style="width: 100%;">
+                  <!-- Previsualización del daño estimado en tiempo real -->
+                  <div id="rival-hp-preview-bar" class="hp-preview-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+              <p id="rival-mutilaciones" class="mutilation-line">ESTADO ANATÓMICO: INTACTO</p>
+            </div>
+          </div>
+
+          <!-- Arriba Derecha: Sprite Frontal del Rival + Slot GIF Muerte -->
+          <div class="sprite-stage rival-stage">
+            <div id="floating-rival" class="floating-feedback-layer"></div>
+            <img id="fx-muerte-rival" class="death-fx-gif hidden" src="" alt="" onerror="this.classList.add('hidden')">
+            <img id="rival-sprite" src="" alt="Rival">
+          </div>
+
+          <!-- Abajo Izquierda: Sprite Trasero del Jugador + Slot GIF Muerte -->
+          <div class="sprite-stage aliado-stage">
+            <div id="floating-aliado" class="floating-feedback-layer"></div>
+            <img id="fx-muerte-aliado" class="death-fx-gif hidden" src="" alt="" onerror="this.classList.add('hidden')">
+            <img id="aliado-sprite" src="" alt="Aliado">
+          </div>
+
+          <!-- Abajo Derecha: HUD del Jugador -->
+          <div id="aliado-hud-box" class="hud-box aliado-hud">
+            <div class="hud-header">
+              <h4>TU COMBATIENTE: <b id="aliado-nombre">---</b></h4>
+              <span id="aliado-equipo-icons" class="team-icons">[■ ■ ■]</span>
+            </div>
+            <p>HP: <b id="aliado-hp-txt">0/0</b> | RADS: <b id="aliado-rads-txt">0</b>%</p>
+            <div class="stat-bar-wrap">
+              <div id="aliado-rad-bar" class="rad-fill" style="width: 0%;"></div>
+              <div id="aliado-hp-bar" class="hp-fill" style="width: 100%;"></div>
+            </div>
+            <p>AP: <b id="aliado-ap-txt">0/0</b> (<b id="aliado-apregen-txt">+0/T</b>) | CRÍTICO: <b id="aliado-crit-txt">0</b>%</p>
+            <div id="aliado-crit-wrap" class="stat-bar-wrap crit-bar-wrap">
+              <div id="aliado-crit-bar" class="crit-fill" style="width: 0%;"></div>
+            </div>
+            <p id="aliado-mutilaciones" class="mutilation-line">ESTADO ANATÓMICO: INTACTO</p>
+          </div>
+        </div>
+
+        <!-- FILA 3: Panel Táctico V.A.T.S. (3 Columnas Fijas) -->
+        <div class="vats-row-container">
+
+          <!-- Vista activa en tu turno -->
+          <div id="panel-vats" class="vats-3col-grid">
+            <!-- Columna 1: Figura Central Monocroma -->
+            <div class="vats-col-silueta">
+              <p class="vats-col-title">ESCÁNER V.A.T.S.</p>
+              <div class="vaultboy-frame">
+                <img id="vats-figure-img" src="assets/sprites/vats/default.png" alt="V.A.T.S." onerror="this.style.display='none'">
+              </div>
+            </div>
+
+            <!-- Columna 2: Selector Simétrico 2x2 de Zonas -->
+            <div class="vats-col-zonas">
+              <p id="efecto-critico-txt" class="vats-col-title">SELECCIONA EXTREMIDAD</p>
+              <div class="vats-zones-2x2">
+                <div class="vats-zone" data-zona="cabeza">
+                  <p>CABEZA <small id="tag-mutil-cabeza" class="crippled-tag"></small></p>
+                  <b id="vats-pct-cabeza">--%</b>
+                </div>
+                <div class="vats-zone" data-zona="cuerpo">
+                  <p>CUERPO <small id="tag-mutil-cuerpo" class="crippled-tag"></small></p>
+                  <b id="vats-pct-cuerpo">--%</b>
+                </div>
+                <div class="vats-zone" data-zona="brazos">
+                  <p>BRAZOS <small id="tag-mutil-brazos" class="crippled-tag"></small></p>
+                  <b id="vats-pct-brazos">--%</b>
+                </div>
+                <div class="vats-zone" data-zona="piernas">
+                  <p>PIERNAS <small id="tag-mutil-piernas" class="crippled-tag"></small></p>
+                  <b id="vats-pct-piernas">--%</b>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna 3: Telemetría, Inversión de AP y Disparo (Siempre Fija) -->
+            <div class="vats-col-disparo">
+              <p class="vats-col-title">CONTROL DE FUEGO E INVERSIÓN AP</p>
+              <p>OBJ.: <b id="zona-seleccionada-txt">NINGUNO</b> | ACIERTO: <b id="acierto-calculado-txt">--%</b> | CRÍT: <b id="critico-vats-txt">0%</b></p>
+              <p>GASTO AP: <b id="ap-bloques-txt">[■]</b> (<b id="ap-gasto-txt">0</b> AP)</p>
+              <input type="range" id="slider-ap" class="ap-slider" min="1" max="10" value="1">
+              <p>DAÑO EST.: <b id="dano-estimado-txt">0</b> | RADS FIJOS: +<b id="rad-estimado-txt">0</b></p>
+              <a id="btn-ejecutar-vats" class="button btn-fire-vats">EJECUTAR ATAQUE V.A.T.S.</a>
+            </div>
+          </div>
+
+          <!-- Vista pasiva en el turno del rival -->
+          <div id="panel-espera-turno" class="vats-waiting-panel hidden">
+            <h4>ENLACE TÁCTICO EN ESPERA — EL RIVAL ESTÁ CALCULANDO SU DISPARO V.A.T.S.<span>_</span></h4>
+          </div>
+
+        </div>
+
+        <!-- FILA 4: Barra Inferior Integrada (Registro + Historial Expandible + Pasar Turno) -->
+        <div class="combat-bottom-bar">
+          <!-- Cajón desplegable de historial -->
+          <div id="historial-combate-drawer" class="combat-history-drawer hidden">
+            <div class="history-header">
+              <span>HISTORIAL DE TRANSMISIONES TÁCTICAS</span>
+              <a id="btn-cerrar-historial">CERRAR</a>
+            </div>
+            <ul id="lista-historial-combate" class="history-list"></ul>
+          </div>
+
+          <div class="terminal-log-inline">
+            <p>
+              <b id="btn-toggle-historial" class="log-toggle-btn">[▲ HISTORIAL]</b>
+              > REGISTRO: <b id="log-combate">CONECTANDO CON SALA DE COMBATE...</b><span>_</span>
+            </p>
+          </div>
+          <div class="pass-turn-box">
+            <p><a id="btn-pasar-turno">PASAR TURNO Y RECUPERAR AP</a></p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- MODAL DE RECOMPENSA POR VICTORIA: DESBLOQUEO DE 1 NUEVO PERSONAJE -->
+      <section id="modal-desbloqueo" class="unlock-modal-overlay hidden">
+        <div class="unlock-modal-box">
+          <h2>¡VICTORIA EN EL YERMO! RECOMPENSA DE COMBATE</h2>
+          <p>HAS DERROTADO AL ESCUADRÓN RIVAL. SELECCIONA <b>1 NUEVO COMBATIENTE</b> PARA DESBLOQUEARLO EN TU CUARTEL:</p>
+          <div id="grid-desbloqueables" class="roster-grid"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabaseClient.js"></script>
+  <script src="./assets/js/feedback.js"></script>
+  <script src="./assets/js/botAleatorio.js"></script>
+  <script src="./assets/js/partida.js"></script>
+</body>
+</html>

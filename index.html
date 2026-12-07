@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout Diamante - Cuartel General</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="scanline"></div>
+
+  <div class="wrapper">
+    <div class="content clearfix">
+
+      <header id="header-principal" class="site clearfix">
+        <div class="user-topbar">
+          <div>
+            <h4>ROBCO INDUSTRIES <b>FALLOUT DIAMANTE</b> // OPERADOR: <b id="txt-username">---</b></h4>
+            <p id="estado-conexion">SINCRONIZANDO PERSONAL...<span>_</span></p>
+          </div>
+          <div>
+            <p>DESBLOQUEADOS: <b id="txt-total-desbloqueados">0/12</b> | <a id="btn-logout">CERRAR SESIÓN</a></p>
+          </div>
+        </div>
+      </header>
+
+      <!-- VISTA 1: MIS PERSONAJES Y LOBBY MULTIJUGADOR -->
+      <section id="vista-index">
+        <h4>1. FORMA TU ESCUADRÓN DE COMBATE CON TUS PERSONAJES (<b id="contador-seleccion">0/3</b>)</h4>
+        <div class="roster-scroll-box">
+          <div id="grid-mis-personajes" class="roster-grid"></div>
+        </div>
+
+        <div class="lobby-controls lobby-split">
+          <!-- Columna Izquierda: Crear Sala con Descripción o Unirse por Código -->
+          <div class="terminal-box clearfix">
+            <h4>2. CREAR PARTIDA O USAR CÓDIGO</h4>
+            <br>
+            <label for="input-descripcion">DESCRIPCIÓN:</label>
+            <input type="text" id="input-descripcion" placeholder="EJ: SOLO MUTANTES / DUELO RÁPIDO" maxlength="45">
+            <div class="clear"></div>
+            <a id="btn-crear-partida" class="button">CREAR NUEVA PARTIDA</a>
+            <div class="clear"></div>
+            <a id="btn-contra-bot" class="button">JUGAR CONTRA EL BOT</a>
+
+            <div class="clear"></div>
+            <p>----------------------------------------</p>
+            <br>
+            <label for="input-codigo">CÓDIGO SALA:</label>
+            <input type="text" id="input-codigo" placeholder="EJ: VLT101" maxlength="6" class="upper">
+            <div class="clear"></div>
+            <a id="btn-unirse-codigo" class="button">UNIRSE CON CÓDIGO</a>
+          </div>
+
+          <!-- Columna Derecha: Consultar Partidas Disponibles -->
+          <div class="terminal-box clearfix">
+            <div class="user-topbar">
+              <h4>3. PARTIDAS DISPONIBLES EN EL YERMO</h4>
+              <p><a id="btn-refrescar-partidas">ACTUALIZAR LISTA</a></p>
+            </div>
+            <div class="matches-list-container">
+              <table class="matches-table">
+                <thead>
+                  <tr>
+                    <th>CÓDIGO</th>
+                    <th>CREADOR</th>
+                    <th>DESCRIPCIÓN</th>
+                    <th>ACCIÓN</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-partidas-disponibles">
+                  <tr><td colspan="4">BUSCANDO TRANSMISIONES ABIERTAS...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: SALA DE ESPERA ANTES DE PASAR A PARTIDA_ACTUAL.HTML -->
+      <section id="vista-espera" class="terminal-box hidden">
+        <h2>SALA CREADA CON ÉXITO</h2>
+        <br>
+        <h4>CÓDIGO DE TERMINAL: <b id="texto-codigo-sala">------</b></h4>
+        <p>DESCRIPCIÓN: <b id="texto-desc-sala">---</b></p>
+        <br>
+        <p>ESPERANDO CONEXIÓN DEL RIVAL PARA INICIAR EL DESPLIEGUE<span>_</span></p>
+        <br>
+        <a id="btn-cancelar-sala" class="button">CANCELAR Y VOLVER</a>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabaseClient.js"></script>
+  <script src="./assets/js/feedback.js"></script>
+  <script src="./assets/js/botAleatorio.js"></script>
+  <script src="./assets/js/index.js"></script>
+</body>
+</html>

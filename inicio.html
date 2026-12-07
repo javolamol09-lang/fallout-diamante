@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout Diamante - Acceso Terminal RobCo</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="scanline"></div>
+
+  <div class="wrapper">
+    <div class="content clearfix">
+
+      <header class="site clearfix">
+        <div class="col two">
+          <h4>ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM <b>FALLOUT DIAMANTE</b></h4>
+          <p>----------------------------------------</p>
+          <p>TERMINAL DE IDENTIFICACIÓN DE OPERADORES v1.0.0</p>
+          <p id="estado-auth">INTRODUZCA SUS CREDENCIALES DE ACCESO...<span>_</span></p>
+        </div>
+      </header>
+
+      <section class="login-hero-container">
+        <div class="terminal-box login-hero-box clearfix">
+          <h2>AUTENTICACIÓN EN EL SISTEMA</h2>
+          <p>----------------------------------------</p>
+          <br>
+
+          <div class="login-field-row clearfix">
+            <label for="login-username">USUARIO:</label>
+            <input type="text" id="login-username" placeholder="ALIAS DE OPERADOR..." maxlength="30" autofocus>
+          </div>
+
+          <div class="login-field-row clearfix">
+            <label for="login-pass">CONTRASEÑA:</label>
+            <input type="password" id="login-pass" placeholder="********">
+          </div>
+
+          <div class="clear"></div>
+          <br>
+          <a id="btn-login" class="button btn-login-big">ACCEDER AL SISTEMA</a>
+
+          <div class="clear"></div>
+          <br>
+          <p>----------------------------------------</p>
+          <br>
+          <p>¿NO TIENES CUENTA? <a href="registro.html">REGÍSTRATE</a></p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabaseClient.js"></script>
+  <script src="./assets/js/feedback.js"></script>
+  <script src="./assets/js/inicio.js"></script>
+</body>
+</html>
