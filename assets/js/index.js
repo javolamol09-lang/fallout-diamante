@@ -24,12 +24,13 @@ const vistaIndex = document.getElementById('vista-index');
 const vistaEspera = document.getElementById('vista-espera')
 
 async function iniciarCuartel() {
-  if (!usuario) return; //ANTES ME DABA UN BUCLE INFINITO EN GITHUB
 
+
+
+
+  if (!usuario) return;
 
   txtUsername.textContent = usuario.username;
-
-
 
   const consultaDesbloqueados = await supabase
     .from('mis_personajes')
@@ -38,39 +39,44 @@ async function iniciarCuartel() {
 
   if (consultaDesbloqueados.error) {
     estadoConexion.textContent = 'ERROR CARGANDO MIS PERSONAJES: ' + consultaDesbloqueados.error.message;
-  } else {
-    const desbloqueados = consultaDesbloqueados.data;
-
-    if (!desbloqueados || desbloqueados.length < 3) {
-      FeedbackRobCo.cambiarVentana('inicio.html');
-    } else {
-    const desbloqueados = consultaDesbloqueados.data;
-
-    if (!desbloqueados || desbloqueados.length < 3) {
-      FeedbackRobCo.cambiarVentana('index.html');
-    } else {
-      const ids = desbloqueados.map((d) => d.personaje_id);
-      txtTotalDesbloqueados.textContent = ids.length + '/12'
-
-      const { data: personajesData } = await supabase
-    .from('personajes')
-        .select('*')
-        .in('id', ids)
-        .order('id', { ascending: true });
-
-      misPersonajesCatalogo = personajesData || []
-
-      const soloTieneTres = misPersonajesCatalogo.length === 3;
-      if (soloTieneTres) {
-        seleccionadosIds = misPersonajesCatalogo.map((p) => p.id)
-      }
-
-      estadoConexion.innerHTML = 'CUARTEL OPERATIVO — SELECCIONA 3 COMBATIENTES Y ENLAZA PARTIDA<span>_</span>';
-      renderizarMisPersonajes()
-      await cargarPartidasDisponibles();
-      suscribirTablaPartidas()
-    }
+    return;
   }
+
+
+
+  const desbloqueados = consultaDesbloqueados.data;
+
+  if (!desbloqueados || desbloqueados.length < 3) {
+    FeedbackRobCo.cambiarVentana('inicio.html');
+    return;
+  }
+
+  const ids = desbloqueados.map((d) => d.personaje_id);
+
+  txtTotalDesbloqueados.textContent = ids.length + '/12';
+
+
+
+  const { data: personajesData } = await supabase
+    .from('personajes')
+    .select('*')
+    .in('id', ids)
+    .order('id', { ascending: true });
+
+  misPersonajesCatalogo = personajesData || [];
+
+
+  const soloTieneTres = misPersonajesCatalogo.length === 3;
+  if (soloTieneTres) {
+    seleccionadosIds = misPersonajesCatalogo.map((p) => p.id);
+  }
+
+
+  estadoConexion.innerHTML = 'CUARTEL OPERATIVO — SELECCIONA 3 COMBATIENTES Y ENLAZA PARTIDA<span>_</span>';
+  renderizarMisPersonajes();
+  await cargarPartidasDisponibles();
+  suscribirTablaPartidas();
+
 }
 
 const renderizarMisPersonajes = () => {
@@ -400,7 +406,7 @@ document.getElementById('btn-logout').onclick = function () {
   SesionRobCo.cerrarSesion();
 };
 
-}
+
 
 
 iniciarCuartel();
